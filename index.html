@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14213d">
+  <title>Picture to Sound</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <video id="video" playsinline muted></video>
+  <canvas id="still" hidden></canvas>
+  <div id="frame" aria-hidden="true"></div>
+
+  <header>
+    <button id="lang" type="button"></button>
+    <label id="photo-label" class="button"><span id="photo-text"></span><input id="photo" type="file" accept="image/*"></label>
+  </header>
+
+  <main id="live">
+    <p id="message" role="status"></p>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <button id="tap" type="button" disabled></button>
+  </main>
+
+  <section id="result" hidden>
+    <p id="unsure" hidden></p>
+    <h1 id="name" tabindex="-1"></h1>
+    <p id="other-name"></p>
+    <div id="sounds" aria-live="polite"></div>
+    <a id="web" class="button" target="_blank" rel="noopener"></a>
+    <p id="maybe"></p>
+    <div id="guesses"></div>
+    <button id="close" type="button"></button>
+  </section>
+  <audio id="audio"></audio>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

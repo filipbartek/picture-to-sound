@@ -1,0 +1,20 @@
+{
+  "name": "picture-to-sound",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test",
+    "vocab": "node scripts/build-vocab.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,205 @@
+# Wikidata ID | English name | Czech name | prompt text for the model (empty = English name) | words to look for in sound titles, separated by ; (empty = English name)
+# Edit, then run `npm run vocab`.
+Q78987|electric guitar|elektrická kytara|
+Q31561|acoustic guitar|akustická kytara|
+Q719120|classical guitar|klasická kytara|
+Q46185|bass guitar|baskytara|electric bass guitar
+Q61285|ukulele|ukulele|
+Q258896|banjo|banjo|
+Q302497|mandolin|mandolína|
+Q322675|bouzouki|buzuki|
+Q178389|balalaika|balalajka|
+Q180733|lute|loutna|
+Q840920|theorbo|teorba|
+Q191000|oud|loutna úd|oud, Arabic lute
+Q717773|bağlama|saz (bağlama)|baglama saz, Turkish long-necked lute|baglama;bağlama;saz
+Q229205|sitar|sitár|
+Q687406|sarod|sarod|
+Q1164636|tanpura|tampura|
+Q959769|veena|vína|veena, Indian string instrument
+Q241337|shamisen|šamisen|
+Q289037|koto|koto|koto, Japanese zither
+Q726303|guzheng|ku-čeng|guzheng, Chinese zither
+Q723720|guqin|guqin|
+Q6685124|pipa|pchi-pcha|pipa, Chinese lute
+Q726306|erhu|er-chu|erhu, Chinese two-string fiddle
+Q1129422|morin khuur|morin chúr|morin khuur, Mongolian horsehead fiddle
+Q1236973|dombra|dombra|
+Q167126|kobza|kobza|
+Q262414|bandura|bandura|
+Q468776|charango|charango|
+Q1051805|cavaquinho|cavaquinho|
+Q1056351|Dobro|dobro|dobro resonator guitar
+Q587027|pedal steel guitar|pedálová steel kytara|
+Q678090|12-string guitar|dvanáctistrunná kytara|
+Q608223|Gibson EDS-1275|dvoukrká kytara|double-neck electric guitar|double neck guitar
+Q1112687|keytar|keytar|
+Q8355|violin|housle|
+Q80284|viola|viola|
+Q8371|cello|violoncello|
+Q80019|double bass|kontrabas||double bass;contrabass
+Q40125|viol|viola da gamba|viola da gamba|viola da gamba;viol
+Q737520|rebec|rebec|
+Q182718|nyckelharpa|nyckelharpa|nyckelharpa, keyed fiddle
+Q207821|hurdy-gurdy|niněra|
+Q10969818|kemenche|kemenče|kemenche, bowed fiddle
+Q608650|sarangi|sarangi|
+Q669370|lahuta|gusle|gusle, one-string fiddle|lahuta;gusle
+Q685663|electric violin|elektrické housle|
+Q47369|harp|harfa|
+Q1288250|celtic harp|keltská harfa|
+Q201129|lyre|lyra|
+Q585969|Kora|kora|kora, West African gourd harp
+Q76239|zither|citera|
+Q370915|autoharp|autoharfa|
+Q1044408|psaltery|psaltérium|
+Q145840|kantele|kantele|
+Q8374|cimbalom|cimbál|cimbalom, hammered dulcimer on legs|cimbalom;cimbál
+Q1588017|hammered dulcimer|dulcimer|
+Q2145031|Appalachian dulcimer|apalačský dulcimer|
+Q904646|qanun|kánún|qanun, Middle Eastern zither
+Q504847|santur|santur|santur
+Q748187|berimbau|berimbau|berimbau, musical bow with gourd
+Q5994|piano|klavír|piano
+Q1148709|grand piano|koncertní křídlo||grand piano;steinway;piano
+Q3382191|upright piano|pianino||upright piano;piano
+Q81982|harpsichord|cembalo|
+Q191823|clavichord|klavichord|
+Q320341|celesta|celesta|
+Q1343007|electronic keyboard|elektronické klávesy|electronic keyboard|electronic keyboard;keyboard demo
+Q163829|synthesizer|syntezátor|
+Q105891|Hammond organ|Hammondovy varhany|
+Q281460|pipe organ|varhany|
+Q12460259|reed organ|harmonium|harmonium, reed organ|harmonium;reed organ
+Q1806700|portative organ|portativ|portative organ, small medieval pipe organ
+Q1300012|toy piano|dětský klavír|
+Q752638|barrel organ|flašinet|barrel organ, street organ|barrel organ;street organ
+Q79838|accordion|akordeon|
+Q264376|piano accordion|klávesová harmonika (akordeon)||piano accordion;accordion
+Q379269|diatonic button accordion|heligonka|button accordion|button accordion;melodeon;heligonka
+Q593050|concertina|koncertina|
+Q215032|bandoneon|bandoneon|
+Q51290|harmonica|foukací harmonika|
+Q512191|melodica|melodika|melodica, mouth-blown keyboard
+Q11405|flute|příčná flétna|transverse flute
+Q83509|piccolo|pikola|piccolo flute
+Q187851|recorder|zobcová flétna|recorder, wooden flute|recorder flute;alto recorder;soprano recorder;tenor recorder
+Q218802|pan flute|Panova flétna|pan flute, panpipes|panflute;pan pipes;panpipes;zampoña;siku
+Q615403|tin whistle|irská píšťalka|tin whistle
+Q204917|whistle|píšťalka|whistle, referee whistle|whistle blow;referee whistle;pea whistle
+Q656696|slide whistle|posuvná píšťalka|
+Q187780|ocarina|okarína|
+Q11787|fujara|fujara|fujara, long Slovak shepherd flute
+Q524526|shakuhachi|šakuhači|shakuhachi, bamboo flute
+Q960389|bansuri|bánsurí|bansuri, Indian bamboo flute
+Q841005|quena|quena|quena, Andean flute
+Q743836|ney|nej|ney, reed flute
+Q8343|clarinet|klarinet|
+Q8345|bass clarinet|basklarinet|
+Q8377|oboe|hoboj|
+Q185041|cor anglais|anglický roh|cor anglais, English horn|cor anglais;english horn
+Q159998|bassoon|fagot|
+Q83513|contrabassoon|kontrafagot|
+Q9798|saxophone|saxofon|
+Q445275|alto saxophone|altsaxofon|
+Q1414932|tenor saxophone|tenorsaxofon|
+Q1463985|soprano saxophone|sopránsaxofon|
+Q808218|baritone saxophone|barytonsaxofon|
+Q737917|duduk|duduk|
+Q230471|zurna|zurna|zurna
+Q677921|shawm|šalmaj|
+Q930367|crumhorn|krumhorn|crumhorn
+Q545271|pungi|pungí|pungi, snake charmer's flute
+Q8347|bagpipe|dudy|bagpipes|bagpipe;bagpipes
+Q483994|kazoo|kazoo|
+Q849052|sheng|šeng|sheng, Chinese mouth organ
+Q8338|trumpet|trubka (trumpeta)|
+Q1569742|piccolo trumpet|piccolo trubka|
+Q2143787|pocket trumpet|kapesní trubka|
+Q202027|cornet|kornet|
+Q382616|flugelhorn|křídlovka|
+Q1628293|bugle|polnice|
+Q996531|post horn|poštovní trubka|
+Q1662735|natural trumpet|přirozená trubka|natural trumpet, long fanfare trumpet without valves
+Q8350|trombone|pozoun|
+Q163759|horn|lesní roh|french horn|french horn
+Q1678302|hunting horn|lovecký roh|
+Q131168|tuba|tuba|
+Q499387|sousaphone|suzafon|
+Q495529|euphonium|eufonium|
+Q790468|baritone horn|baskřídlovka|baritone horn
+Q779650|helicon|helikon|helicon tuba
+Q742168|serpent|serpent|serpent, snake-shaped wind instrument
+Q685206|alphorn|alpský roh|
+Q189388|didgeridoo|didgeridoo|
+Q48298|shofar|šofar|shofar, ram's horn
+Q2606377|conch|mušle (lastura)|conch shell trumpet|conch
+Q83266|vuvuzela|vuvuzela|
+Q216217|megaphone|megafon|
+Q11404|drum|buben|
+Q128309|drum kit|bicí souprava|
+Q208421|snare drum|malý buben (virbl)||snare drum;snare
+Q211028|kick drum|velký buben|big bass drum|bass drum;kick drum
+Q189737|timpani|tympány|timpani, kettledrums|timpani;kettledrum
+Q849349|tom-tom drum|tom-tom|tom-tom drum
+Q243998|bongo|bonga|bongo drums|bongo;bongos
+Q270200|conga|konga|conga drum|conga;congas
+Q537750|djembe|djembe|
+Q319154|darbuka|darbuka|darbuka, goblet drum
+Q221769|taiko|taiko|taiko, Japanese drum
+Q213100|tabla|tabla|tabla, Indian drums
+Q1207707|dhol|dhol|dhol, double-headed Indian drum
+Q1321104|talking drum|mluvicí buben|talking drum, hourglass drum
+Q244976|bodhrán|bodhrán|bodhran, Irish frame drum
+Q1283177|frame drum|rámový buben|
+Q748455|cajón|cajón|cajon, box drum
+Q6610630|steelpan|steelpan (ocelový buben)|steelpan, steel drum|steelpan;steel drum
+Q835877|Hang|hang|handpan, hang drum|handpan;hang drum
+Q1500255|udu|udu|udu, clay pot drum
+Q1327480|electronic drum|elektronická bicí souprava|
+Q193666|tambourine|tamburína|
+Q190172|cymbal|činely|cymbals|cymbal;cymbals
+Q963334|hi-hat|hi-hat|hi-hat cymbals
+Q208320|gong|gong|
+Q201735|triangle|triangl|triangle, metal percussion instrument
+Q775570|cowbell|kravský zvonec|
+Q165666|xylophone|xylofon|
+Q220971|marimba|marimba|
+Q206987|vibraphone|vibrafon|
+Q626035|glockenspiel|zvonkohra (glockenspiel)|glockenspiel, metal bars
+Q789141|balafon|balafon|
+Q1467960|mbira|kalimba (mbira)|kalimba, thumb piano|mbira;kalimba
+Q178812|tubular bell|trubicové zvony|tubular bells|tubular bells
+Q39777|maraca|rumba koule (maracas)|maracas|maracas
+Q2132068|rattle|chrastítko|baby rattle|baby rattle;rattle
+Q1043002|shekere|šekere|shekere, beaded gourd shaker
+Q1024685|cabasa|cabasa|
+Q2237198|güiro|guiro|guiro, notched gourd scraper
+Q183932|castanets|kastaněty|
+Q850118|claves|ozvučná dřívka (claves)|claves, rhythm sticks|claves
+Q957212|wood block|dřevěný blok (woodblock)|wood block|woodblock;wood block
+Q604538|temple block|chrámové bloky|temple blocks
+Q954753|ratchet|řehtačka|ratchet noisemaker|ratchet
+Q390110|vibraslap|vibraslap|
+Q1410790|whip|bič (perkuse)|slapstick clapper|slapstick;whip crack
+Q930342|rainstick|dešťová hůl|rainstick
+Q540049|angklung|angklung|angklung, bamboo rattles
+Q1621499|wind chime|zvonkohra do větru|wind chimes
+Q1073120|mark tree|zvonečky (chimes)|mark tree, bar chimes
+Q956406|jingle bell|rolničky|jingle bells, sleigh bells|sleigh bells;jingle bells
+Q871633|handbell|ruční zvonek|handbell
+Q101401|bell|zvon|bell|bell
+Q3500690|church bell|kostelní zvon|church bell
+Q508113|bicycle bell|zvonek na kolo|bicycle bell
+Q505174|carillon|zvonkohra|carillon
+Q1413983|singing bowl|tibetská mísa|singing bowl|singing bowl
+Q21607265|washboard|valcha|washboard
+Q1144761|musical saw|hudební pila|musical saw
+Q1879664|spoons|lžíce|musical spoons|musical spoons;playing spoons
+Q185003|Jew's harp|brumle|jew's harp, mouth harp|jew's harp;jaw harp;mouth harp
+Q1365218|music box|hrací skříňka|music box
+Q207691|theremin|theremin|
+Q917571|glass harmonica|skleněná harmonika|glass harmonica
+Q201898|tuning fork|ladicí vidlice|tuning fork
+Q205234|siren|siréna|siren
+Q831698|drum machine|bicí automat|drum machine
