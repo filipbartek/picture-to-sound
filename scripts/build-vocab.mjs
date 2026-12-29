@@ -11,16 +11,19 @@ const lines = (f) => fs.readFileSync(f, 'utf8').split('\n').map((l) => l.trim())
 const rows = lines('data/instruments.txt').map((l) => { const [id, en, cs, prompt, words] = l.split('|'); return { id, en, cs, prompt: prompt || en, words: (words || en).split(';') }; });
 const negatives = lines('data/negatives.txt');
 
-const query = `SELECT ?i (SAMPLE(?c) AS ?cat) (GROUP_CONCAT(DISTINCT ?a;separator="|") AS ?audio) WHERE {
-  VALUES ?i {${rows.map((r) => `wd:${r.id}`).join(' ')}} OPTIONAL{?i wdt:P373 ?c} OPTIONAL{?i wdt:P51 ?a} } GROUP BY ?i`;
+const query = `SELECT ?i ?links (SAMPLE(?c) AS ?cat) (GROUP_CONCAT(DISTINCT ?a;separator="|") AS ?audio) WHERE {
+  VALUES ?i {${rows.map((r) => `wd:${r.id}`).join(' ')}} ?i wikibase:sitelinks ?links OPTIONAL{?i wdt:P373 ?c} OPTIONAL{?i wdt:P51 ?a} } GROUP BY ?i ?links`;
 const res = await fetch('https://query.wikidata.org/sparql', {
   method: 'POST', body: new URLSearchParams({ query }),
   headers: { accept: 'application/sparql-results+json', 'user-agent': 'picture-to-sound/0.1 (vocabulary build)' },
 });
 if (!res.ok) throw new Error(`Wikidata: HTTP ${res.status}`);
 const wd = new Map((await res.json()).results.bindings.map((b) => [b.i.value.split('/').pop(), b]));
+// How well known an instrument is: the number of Wikipedias (and sister projects) that cover it.
+const links = (id) => Math.max(1, +(wd.get(id)?.links.value ?? 1)), most = Math.max(...rows.map((r) => links(r.id)));
+const PRIOR = 0.3; // best of 0 to 1 on photographed book pages
 const instruments = rows.map(({ id, en, cs, words }) => ({
-  id, en, cs, words, category: wd.get(id)?.cat?.value ?? '',
+  id, en, cs, words, prior: +(PRIOR * Math.log(links(id) / most)).toFixed(3), category: wd.get(id)?.cat?.value ?? '',
   audio: (wd.get(id)?.audio.value ?? '').split('|').filter(Boolean).map((u) => decodeURIComponent(u.split('FilePath/')[1])),
 }));
 

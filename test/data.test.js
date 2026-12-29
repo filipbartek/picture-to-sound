@@ -7,7 +7,7 @@ const lines = (f) => fs.readFileSync(new URL(`../data/${f}`, import.meta.url), '
 
 test('every instrument has both names and a unique ID', () => {
   assert.equal(new Set(instruments.map((i) => i.id)).size, instruments.length);
-  for (const i of instruments) assert.ok(i.en && i.cs, i.id);
+  for (const i of instruments) assert.ok(i.en && i.cs && i.prior <= 0, i.id);
 });
 test('generated vocabulary matches data/*.txt (otherwise run `npm run vocab`)', () => {
   assert.deepEqual(instruments.map((i) => `${i.id}|${i.en}|${i.cs}`), lines('instruments.txt').map((l) => l.split('|').slice(0, 3).join('|')));

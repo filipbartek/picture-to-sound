@@ -7,6 +7,7 @@ import { instruments, load, look, speed, study, thumbnail } from './recognizer.j
 const $ = (id) => document.getElementById(id);
 const video = $('video'), still = $('still'), audio = $('audio');
 const LIVE_PAUSE = 60; // ms between looks, leaves the phone time for the picture
+const prior = instruments.map((i) => i.prior);
 const LIVE_SLACK = 0.3, TAP_SLACK = 0.8; // see rank()
 
 let lang = localStorage.getItem('lang') ?? (/^(cs|sk)/.test(navigator.language) ? 'cs' : 'en');
@@ -147,7 +148,7 @@ async function liveLoop() {
       if (!kind) continue;
       looks.add(kind, await look(kind, video, crop), thumb);
       if (state !== 'live') continue;
-      const { best, confident } = rank(looks.scores(thumb), instruments.length, 1, LIVE_SLACK);
+      const { best, confident } = rank(looks.scores(thumb), prior, 1, LIVE_SLACK);
       status = confident ? { index: best[0] } : { key: 'aim' };
       render();
       if (confident && steady === best[0]) prepare(best[0]);
@@ -165,7 +166,7 @@ function freeze(source, width, height) {
 }
 
 function show(scores, photo) {
-  const r = rank(scores, instruments.length, 3, TAP_SLACK);
+  const r = rank(scores, prior, 3, TAP_SLACK);
   result = { ...r, photo };
   state = 'result';
   choose(r.best[0]);
@@ -194,7 +195,7 @@ $('tap').onclick = () => {
   const c = frameCrop(), seen = looks.scores(thumbnail(video, c));
   const k = freeze(video, video.videoWidth, video.videoHeight);
   // Usually the live view has just seen this very picture: answer at once.
-  if (seen && rank(seen, instruments.length, 1, TAP_SLACK).confident) return show(seen, false);
+  if (seen && rank(seen, prior, 1, TAP_SLACK).confident) return show(seen, false);
   identify({ x: c.x * k, y: c.y * k, side: c.side * k }, false);
 };
 

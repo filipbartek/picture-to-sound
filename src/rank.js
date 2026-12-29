@@ -33,13 +33,14 @@ export function average(list) {
 }
 
 /**
- * The first `count` scores belong to instruments, the rest to things that are not instruments.
+ * The first scores (as many as `prior` has) belong to instruments, the rest to things that are not instruments.
+ * `prior` favours well-known instruments a little, so that a ukulele is not taken for a rarer lookalike.
  * `confident` is false when a non-instrument matches better by more than `slack`. Some slack is
  * needed because a picture of a child playing a triangle is also a good picture of a child.
  */
-export function rank(scores, count, top = 3, slack = 0) {
-  const best = Array.from({ length: count }, (_, i) => i).sort((a, b) => scores[b] - scores[a]).slice(0, top);
-  let other = -Infinity;
-  for (let i = count; i < scores.length; i++) other = Math.max(other, scores[i]);
-  return { best, confident: scores[best[0]] > other - slack };
+export function rank(scores, prior, top = 3, slack = 0) {
+  const n = prior.length, value = prior.map((p, i) => p + scores[i]);
+  const best = value.map((_, i) => i).sort((a, b) => value[b] - value[a]).slice(0, top);
+  const max = (from, to) => scores.slice(from, to).reduce((a, b) => Math.max(a, b), -Infinity);
+  return { best, confident: max(0, n) > max(n) - slack };
 }

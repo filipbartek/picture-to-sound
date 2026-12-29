@@ -59,3 +59,16 @@ reported as an instrument.
 
 **Deployment:** in the repository settings choose *Pages → Source: GitHub Actions*. Every push to `main` is then
 tested and published by `.github/workflows/pages.yml`.
+
+### Phone photos of a whole picture book
+
+48 instruments cropped from phone photos of the book, plus 18 things that are not instruments:
+
+| | Right name first | Among the first three | Non-instruments rejected |
+|---|---|---|---|
+| Before | 34 of 48 | 45 of 48 | 12 of 18 |
+| With `prior` and more negatives | 42 of 48 | 45 of 48 | 18 of 18 |
+
+`prior` favours instruments covered by more Wikipedias, so a ukulele no longer loses to a cavaquinho. Its strength and the
+new entries in `data/negatives.txt` were chosen on these same pages, so expect somewhat less on other books. The cost:
+on photos of real instruments the right name came first for 22 instead of 25 of 30 (still 29 among the first three).
