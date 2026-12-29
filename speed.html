@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speed test – Picture to Sound</title>
+  <style>
+    body { margin: 0; padding: 20px; background: #fffaf0; color: #14213d; font: 18px/1.5 system-ui, sans-serif; }
+    button { min-height: 52px; padding: 10px 24px; border: 0; border-radius: 26px; background: #ffc531; color: inherit; font: inherit; font-weight: 600; }
+    button:disabled { opacity: .5; }
+    pre { white-space: pre-wrap; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Speed test</h1>
+  <p>Measures how fast this phone recognizes a picture with different settings. Takes a minute or two and downloads
+    about 65 MB for the graphics chip test. Keep this page open while it runs.</p>
+  <button id="go" type="button">Start</button>
+  <pre id="log" role="log"></pre>
+  <p><a href="./">Back to the app</a></p>
+  <script type="module" src="/src/speed.js"></script>
+</body>
+</html>

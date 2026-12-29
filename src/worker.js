@@ -3,11 +3,10 @@ import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import mjsUrl from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 import { MODEL } from './models.js';
 
-const CACHE = 'models-v2';
+const CACHE = 'models-v3';
 
 // The loader must stay a file of its own: its threads start by loading it again.
 ort.env.wasm.wasmPaths = { wasm: new URL(wasmUrl, self.location.href).href, mjs: new URL(mjsUrl, self.location.href).href };
-ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) >> 1)) : 1;
 
 let session;
 let queue = Promise.resolve(); // one job at a time: ONNX Runtime does not run a session in parallel
@@ -42,16 +41,23 @@ async function infer(data) {
   return Float32Array.from(pooler_output.data);
 }
 
-async function load(url) {
+/** Loads the model and returns the typical time of one look, in ms. */
+async function load({ url, threads }) {
+  ort.env.wasm.numThreads = threads;
   session = await ort.InferenceSession.create(await download(url), { executionProviders: ['wasm'] });
-  await infer(new Float32Array(3 * MODEL.size ** 2)); // the first run is slow, get it out of the way
-  return ort.env.wasm.numThreads;
+  const times = [];
+  for (let i = 0; i < 5; i++) {
+    const start = performance.now();
+    await infer(new Float32Array(3 * MODEL.size ** 2).map((_, k) => Math.sin(k * 0.01)));
+    times.push(performance.now() - start);
+  }
+  return times.slice(2).sort((a, b) => a - b)[1]; // the first runs are slower
 }
 
 onmessage = ({ data: msg }) => {
   queue = queue.then(async () => {
     try {
-      postMessage({ type: 'done', id: msg.id, result: msg.type === 'load' ? await load(msg.url) : await infer(msg.data) });
+      postMessage({ type: 'done', id: msg.id, result: msg.type === 'load' ? await load(msg) : await infer(msg.data) });
     } catch (e) { postMessage({ type: 'done', id: msg.id, error: String(e?.message ?? e) }); }
   });
 };

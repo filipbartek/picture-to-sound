@@ -28,4 +28,4 @@ button:disabled { opacity: .55; }
 .clip small { display: block; }
 .clip a { color: inherit; }
 #close { width: 100%; background: var(--ink); color: #fff; }
-#speed { display: block; margin-top: 10px; text-align: center; opacity: .6; }
+#speed { display: block; padding: 8px; color: inherit; font-size: .85rem; margin-top: 10px; text-align: center; opacity: .6; }

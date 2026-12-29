@@ -13,9 +13,12 @@ English or Czech, and hear what it sounds like. It is a web app for Chrome on An
 3. **Sound.** Recordings are looked up on Wikimedia Commons and streamed, shortest first. If there are
    none, or you want more, a button opens a YouTube search.
 
+On the first start the app tries 1, 2 and 4 processor threads and keeps the fastest. The small line under a result
+(time per look · threads) links to a more thorough speed test, `speed.html`, which also tries the graphics chip.
+
 Sounds for a steadily framed instrument are fetched ahead of the tap.
 
-Recognition runs entirely on the phone; pictures never leave it. The model (105 MB) is downloaded once. After that
+Recognition runs entirely on the phone; pictures never leave it. The model (103 MB) is downloaded once. After that
 only sounds need internet.
 
 The model is [SigLIP 2 base patch32-256](https://huggingface.co/onnx-community/siglip2-base-patch32-256-ONNX)
@@ -27,15 +30,15 @@ Choosing among 203 instruments:
 
 | Pictures | First guess right | In top 3 |
 |---|---|---|
-| 41 crops of 7 drawings (6 kinds of instrument) from one children's book, 23 of them distorted to imitate a phone camera | 39 | 41 |
-| 30 instrument photos from Wikimedia Commons | 26 | 30 |
+| 41 crops of 7 drawings (6 kinds of instrument) from one children's book, 23 of them distorted to imitate a phone camera | 40 | 41 |
+| 30 instrument photos from Wikimedia Commons | 25 | 29 |
 
 The score scale, the "not sure" threshold and the instrument list were tuned on these same pictures, so
 expect somewhat lower numbers on new ones.
 
 What did not help enough to keep:
 
-- **A second, more detailed model on tap:** 40 instead of 39 drawings, but about ten seconds per tap on a Fairphone 4.
+- **A second, more detailed model on tap:** no better on these pictures, and about ten seconds per tap on a Fairphone 4.
 - **Two steps (first the family, e.g. guitars, then the type) with the same model:** no clear gain, and the right
   family is sometimes missed. A classifier trained on photos of similar types might do better.
 - **Apple's MobileCLIP:** similar accuracy, but its weights are licensed for research only.

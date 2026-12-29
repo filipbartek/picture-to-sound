@@ -257,7 +257,7 @@ render();
 await installServiceWorker();
 const camera = startCamera();
 try {
-  await load(onProgress);
+  await load(onProgress, () => { status = { key: 'tuning' }; render(); });
   await camera;
   $('progress').hidden = true;
   back();

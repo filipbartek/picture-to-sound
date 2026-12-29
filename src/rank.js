@@ -6,6 +6,11 @@ export function normalize(v) {
   return Float32Array.from(v, (x) => x / n);
 }
 
+export function cosine(a, b) {
+  const x = normalize(a), y = normalize(b);
+  return x.reduce((s, v, i) => s + v * y[i], 0);
+}
+
 /**
  * Similarity of one picture to every vocabulary entry, in units of `std`
  * which makes the thresholds easier to read.
