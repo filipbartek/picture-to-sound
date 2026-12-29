@@ -1,10 +1,13 @@
 // 1. Keeps the app itself available offline (models are cached separately by the app).
 // 2. Adds the headers for cross-origin isolation, which GitHub Pages cannot send;
 //    without them the browser allows only one recognition thread.
-const CACHE = 'app-v1';
+const CACHE = 'app-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('app-') && k !== CACHE) await caches.delete(k);
+  await self.clients.claim();
+})()));
 
 const isolate = (r) => {
   const headers = new Headers(r.headers);
@@ -16,6 +19,7 @@ const isolate = (r) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/model/')) return; // cached by the app; 100 MB need not be stored twice
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     // File names in assets/ contain a content hash, so a cached copy is always right.

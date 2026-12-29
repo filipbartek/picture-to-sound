@@ -5,44 +5,53 @@ English or Czech, and hear what it sounds like. It is a web app for Chrome on An
 
 ## How it works
 
-1. **Live view.** A small model looks at the framed part of the camera picture and shows the name.
-2. **Tap.** A more detailed model joins in. If the two disagree, both also look at a tighter crop.
-   You get the best guess plus two alternatives.
+1. **Live view.** A compact model looks at the framed part of the camera picture, alternating between the
+   whole frame and a tighter crop, and shows the name.
+2. **Tap.** The answer usually comes straight from what the live view has just seen, so there is nothing to wait
+   for. Only if the camera has moved on, or the picture is unclear, does the app look again. You get the best
+   guess plus two alternatives.
 3. **Sound.** Recordings are looked up on Wikimedia Commons and streamed, shortest first. If there are
    none, or you want more, a button opens a YouTube search.
 
-Recognition runs entirely on the phone; pictures never leave it. The models (about 120 MB on phones with a
-suitable GPU, 135 MB otherwise) are downloaded from Hugging Face once. After that only sounds need internet.
+Sounds for a steadily framed instrument are fetched ahead of the tap.
 
-| | Model (Apache-2.0) | Used for |
-|---|---|---|
-| live | [SigLIP 2 base patch32-256](https://huggingface.co/onnx-community/siglip2-base-patch32-256-ONNX) | live view, tap |
-| fine | [SigLIP base patch16-224](https://huggingface.co/Xenova/siglip-base-patch16-224) | tap |
+Recognition runs entirely on the phone; pictures never leave it. The model (105 MB) is downloaded once. After that
+only sounds need internet.
+
+The model is [SigLIP 2 base patch32-256](https://huggingface.co/onnx-community/siglip2-base-patch32-256-ONNX)
+(Google, Apache-2.0), compressed to 8 bits by `scripts/quantize.py`.
 
 ## Recognition test (December 2026)
 
-Choosing among 203 instruments, with 4-bit models:
+Choosing among 203 instruments:
 
 | Pictures | First guess right | In top 3 |
 |---|---|---|
-| 41 crops of 7 drawings (6 kinds of instrument) from one children's book, 23 of them distorted to imitate a phone camera | 40 | 41 |
-| 30 instrument photos from Wikimedia Commons | 26 | 29 |
+| 41 crops of 7 drawings (6 kinds of instrument) from one children's book, 23 of them distorted to imitate a phone camera | 39 | 41 |
+| 30 instrument photos from Wikimedia Commons | 26 | 30 |
 
 The score scale, the "not sure" threshold and the instrument list were tuned on these same pictures, so
-expect somewhat lower numbers on new ones. Not yet measured: real camera pictures, and speed on a phone.
-Apple's MobileCLIP scored similarly but its weights are licensed for research only.
+expect somewhat lower numbers on new ones.
+
+What did not help enough to keep:
+
+- **A second, more detailed model on tap:** 40 instead of 39 drawings, but about ten seconds per tap on a Fairphone 4.
+- **Two steps (first the family, e.g. guitars, then the type) with the same model:** no clear gain, and the right
+  family is sometimes missed. A classifier trained on photos of similar types might do better.
+- **Apple's MobileCLIP:** similar accuracy, but its weights are licensed for research only.
 
 ## Development
 
 ```sh
 npm install
+pip install -r scripts/requirements.txt && python scripts/quantize.py   # once: builds public/model/
 npm run dev      # the camera works on localhost; elsewhere it needs HTTPS
 npm test
 npm run build
 ```
 
 **Adding an instrument:** add a line with its Wikidata ID to `data/instruments.txt` and run `npm run vocab`
-(downloads about 1.2 GB of text models the first time). `data/negatives.txt` lists things that should *not* be
+(downloads a 565 MB text model the first time). `data/negatives.txt` lists things that should *not* be
 reported as an instrument.
 
 **Deployment:** in the repository settings choose *Pages → Source: GitHub Actions*. Every push to `main` is then

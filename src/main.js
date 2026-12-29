@@ -1,16 +1,19 @@
 import { STRINGS } from './i18n.js';
 import { findClips, webSearchUrl } from './sounds.js';
-import { average, rank } from './rank.js';
-import { instruments, load, setProgressHandler, glance, study } from './recognizer.js';
+import { rank } from './rank.js';
+import { Looks } from './looks.js';
+import { instruments, load, look, speed, study, thumbnail } from './recognizer.js';
 
 const $ = (id) => document.getElementById(id);
 const video = $('video'), still = $('still'), audio = $('audio');
-const LIVE_PAUSE = 120; // ms between looks, leaves the phone time for the picture
+const LIVE_PAUSE = 60; // ms between looks, leaves the phone time for the picture
+const LIVE_SLACK = 0.3, TAP_SLACK = 0.8; // see rank()
 
 let lang = localStorage.getItem('lang') ?? (/^(cs|sk)/.test(navigator.language) ? 'cs' : 'en');
 let state = 'loading'; // loading | live | busy | result | failed
 let status = { key: 'loading' }; // {key} for a translated message, {index} for a recognized instrument
-let result = null, cameraOn = false, liveScores = [], lookup = null, clipState = {}, playing = null;
+let result = null, cameraOn = false, clipState = {}, playing = null;
+const looks = new Looks();
 
 const t = (k) => STRINGS[lang][k];
 const nameOf = (i, l = lang) => instruments[i][l];
@@ -30,7 +33,7 @@ function render() {
   $('tap').textContent = t('tap');
   $('tap').disabled = state !== 'live' || !cameraOn;
   $('photo').disabled = state === 'loading' || state === 'busy' || state === 'failed';
-  $('message').textContent = (status.guess !== undefined ? `${nameOf(status.guess)}? ` : '') + (status.key ? t(status.key) : nameOf(status.index));
+  $('message').textContent = status.key ? t(status.key) : nameOf(status.index);
   $('message').classList.toggle('quiet', !!status.key);
   $('live').hidden = state === 'result';
   $('result').hidden = state !== 'result';
@@ -50,6 +53,7 @@ function renderResult() {
   $('close').textContent = t('close');
   $('web').textContent = t('web');
   $('web').href = webSearchUrl(instruments[chosen], lang);
+  $('speed').textContent = `${speed.ms} ms · ${speed.threads}×`;
   renderClips();
 }
 
@@ -74,7 +78,8 @@ function stop() { audio.pause(); playing = null; if (state === 'result') renderC
 
 async function play(clip) {
   playing = clip;
-  audio.src = clip.src;
+  if (audio.src !== clip.src) audio.src = clip.src; // else it is already loading
+  audio.currentTime = 0;
   renderClips();
   try { await audio.play(); } catch (e) {
     // AbortError: another clip was started. NotAllowedError: the browser wants a tap on the button.
@@ -86,17 +91,37 @@ async function play(clip) {
 }
 audio.onended = stop;
 
+const lookups = new Map();
+/** Clips of an instrument; every instrument is looked up once. */
+function clipsOf(index) {
+  if (!lookups.has(index)) {
+    const p = findClips(instruments[index]);
+    lookups.set(index, p);
+    p.catch(() => lookups.delete(index)); // allow another try
+  }
+  return lookups.get(index);
+}
+
+/** Get the sound ready while the user is still aiming. */
+async function prepare(index) {
+  try {
+    const [first] = await clipsOf(index);
+    if (first && state === 'live' && status.index === index && audio.src !== first.src) { audio.preload = 'auto'; audio.src = first.src; }
+  } catch { /* reported when the user asks for the sound */ }
+}
+
 async function choose(index) {
-  lookup?.abort();
-  const me = (lookup = new AbortController());
   stop();
-  result.chosen = index;
+  const mine = result;
+  mine.chosen = index;
   clipState = {};
   render();
-  try { clipState = { clips: await findClips(instruments[index], me.signal) }; } catch { clipState = { error: true }; }
-  if (me.signal.aborted || state !== 'result') return;
+  let found;
+  try { found = { clips: await clipsOf(index) }; } catch { found = { error: true }; }
+  if (result !== mine || mine.chosen !== index) return; // the user has moved on
+  clipState = found;
   renderClips();
-  if (clipState.clips?.length && result.confident) play(clipState.clips[0]);
+  if (found.clips?.length && mine.confident) play(found.clips[0]);
 }
 
 /* ---------- recognition ---------- */
@@ -113,16 +138,20 @@ function frameCrop() {
 }
 
 async function liveLoop() {
+  let steady = -1; // instrument shown by the previous look
   for (;;) {
-    await new Promise((r) => setTimeout(r, state === 'live' ? LIVE_PAUSE : 250));
-    if (state !== 'live' || !cameraOn || document.hidden || !video.videoWidth) { liveScores = []; continue; }
+    await new Promise((r) => setTimeout(r, LIVE_PAUSE));
+    if (state !== 'live' || !cameraOn || document.hidden || !video.videoWidth) continue;
     try {
-      const s = await glance(video, frameCrop());
+      const crop = frameCrop(), thumb = thumbnail(video, crop), kind = looks.next(thumb);
+      if (!kind) continue;
+      looks.add(kind, await look(kind, video, crop), thumb);
       if (state !== 'live') continue;
-      liveScores = [...liveScores, s].slice(-3); // averaging a few looks stops the name flickering
-      const { best, confident } = rank(average(liveScores), instruments.length, 1, 0.3);
+      const { best, confident } = rank(looks.scores(thumb), instruments.length, 1, LIVE_SLACK);
       status = confident ? { index: best[0] } : { key: 'aim' };
       render();
+      if (confident && steady === best[0]) prepare(best[0]);
+      steady = confident ? best[0] : -1;
     } catch (e) { console.error(e); await new Promise((r) => setTimeout(r, 2000)); }
   }
 }
@@ -135,23 +164,18 @@ function freeze(source, width, height) {
   return k;
 }
 
+function show(scores, photo) {
+  const r = rank(scores, instruments.length, 3, TAP_SLACK);
+  result = { ...r, photo };
+  state = 'result';
+  choose(r.best[0]);
+  $('name').focus();
+}
+
 async function identify(crop, photo) {
-  // Keep the live guess, if there is one, on screen while looking closely.
-  const guess = !photo && status.index !== undefined ? status.index : undefined;
-  state = 'busy'; status = { key: 'looking', guess }; result = { photo };
+  state = 'busy'; status = { key: 'looking' }; result = { photo };
   render();
-  try {
-    let done = false;
-    load('fine').finally(() => { done = true; }).catch(() => {});
-    setTimeout(() => { if (!done && state === 'busy') { status = { key: 'loadingFine' }; render(); } }, 300);
-    await load('fine');
-    status = { key: 'looking', guess }; $('progress').hidden = true; render();
-    const r = rank(await study(still, crop), instruments.length, 3, 0.8);
-    result = { ...r, photo, chosen: r.best[0] };
-    state = 'result';
-    choose(r.best[0]);
-    $('name').focus();
-  } catch (e) {
+  try { show(await study(still, crop), photo); } catch (e) {
     console.error(e);
     back();
     status = { key: 'recognizeError' };
@@ -160,15 +184,17 @@ async function identify(crop, photo) {
 }
 
 function back() {
-  lookup?.abort();
   stop();
-  result = null; liveScores = []; still.hidden = true; $('progress').hidden = true;
+  result = null; looks.clear(); still.hidden = true; $('progress').hidden = true;
   state = 'live'; status = { key: cameraOn ? 'aim' : 'cameraError' };
   render();
 }
 
 $('tap').onclick = () => {
-  const c = frameCrop(), k = freeze(video, video.videoWidth, video.videoHeight);
+  const c = frameCrop(), seen = looks.scores(thumbnail(video, c));
+  const k = freeze(video, video.videoWidth, video.videoHeight);
+  // Usually the live view has just seen this very picture: answer at once.
+  if (seen && rank(seen, instruments.length, 1, TAP_SLACK).confident) return show(seen, false);
   identify({ x: c.x * k, y: c.y * k, side: c.side * k }, false);
 };
 
@@ -221,24 +247,22 @@ async function installServiceWorker() {
   } catch (e) { console.warn('service worker', e); }
 }
 
-setProgressHandler(({ name, done, total }) => {
-  if (name === 'fine' && state !== 'busy') return; // background download, do not disturb
-  $('progress').hidden = false;
+function onProgress(done, total) {
+  $('progress').hidden = !total || done === total;
   $('progress').value = total ? done / total : 0;
-  if (done === total && state === 'loading') { $('progress').hidden = true; status = { key: 'starting' }; render(); }
-});
+  if (total && done === total) { status = { key: 'starting' }; render(); }
+}
 
 render();
 await installServiceWorker();
 const camera = startCamera();
 try {
-  console.info('live model:', await load('live'));
+  await load(onProgress);
   await camera;
   $('progress').hidden = true;
   back();
   liveLoop();
   navigator.storage?.persist?.();
-  load('fine').then((b) => console.info('fine model:', b)).catch((e) => console.warn(e));
 } catch (e) {
   console.error(e);
   state = 'failed'; status = { key: 'modelError' }; $('progress').hidden = true;

@@ -6,15 +6,9 @@ export function normalize(v) {
   return Float32Array.from(v, (x) => x / n);
 }
 
-export function cosine(a, b) {
-  let s = 0, na = 0, nb = 0;
-  for (let i = 0; i < a.length; i++) { s += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
-  return s / (Math.sqrt(na * nb) || 1);
-}
-
 /**
  * Similarity of one picture to every vocabulary entry, in units of `std`
- * so that scores of different models can be added.
+ * which makes the thresholds easier to read.
  * `text` holds unit vectors of length `dim`, back to back.
  */
 export function score(embedding, text, std) {

@@ -17,6 +17,14 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
+      - id: model
+        uses: actions/cache@v4
+        with: { path: public/model, key: "model-${{ hashFiles('scripts/quantize.py', 'scripts/requirements.txt') }}" }
+      - uses: actions/setup-python@v5
+        if: steps.model.outputs.cache-hit != 'true'
+        with: { python-version: '3.13' }
+      - if: steps.model.outputs.cache-hit != 'true'
+        run: pip install -r scripts/requirements.txt && python scripts/quantize.py
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
